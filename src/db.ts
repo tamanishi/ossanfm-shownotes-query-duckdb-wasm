@@ -112,12 +112,12 @@ export async function initDB(): Promise<duckdb.AsyncDuckDBConnection> {
     conn = await db.connect()
 
     // Environment-specific URLs for datasets
-    const episodesUrl = import.meta.env.PROD 
-        ? 'https://raw.githubusercontent.com/tamanishi/check-ossanfm-feed/refs/heads/main/Episodes.parquet'
+    const episodesUrl = import.meta.env.PROD
+        ? 'https://duckdb-assets.tamanishi.net/ossanfm/Episodes.parquet'
         : 'http://localhost:5173/static/episodes.parquet';
 
     const shownotesUrl = import.meta.env.PROD
-        ? 'https://raw.githubusercontent.com/tamanishi/check-ossanfm-feed/refs/heads/main/Shownotes.parquet'
+        ? 'https://duckdb-assets.tamanishi.net/ossanfm/Shownotes.parquet'
         : 'http://localhost:5173/static/shownotes.parquet';
 
     await conn.query(`

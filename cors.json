@@ -6,6 +6,12 @@
                 "origins": ["*"],
                 "headers": ["*"]
             },
+            "exposeHeaders": [
+                "Content-Range",
+                "Content-Length",
+                "Accept-Ranges",
+                "ETag"
+            ],
             "maxAgeSeconds": 3000
         }
     ]
